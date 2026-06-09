@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+data/
+seen_tasks.json
+health.txt
+__pycache__/
+*.pyc
+.git/
+.gitignore
+README.md
+DEPLOY.md

@@ -1,0 +1,13 @@
+# Maxfiy ma'lumotlar — hech qachon git'ga tushmasin!
+.env
+.env.*
+!.env.example
+
+# Holat va health fayllari
+data/
+seen_tasks.json
+health.txt
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,30 @@
+services:
+  jira-telegram-bot:
+    build: .
+    image: jira-telegram-bot:latest
+    container_name: jira-telegram-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Holat faylini volume ichida saqlash
+      - STATE_DIR=/app/data
+      # Loglar uchun vaqt zonasi (kerak bo'lsa o'zgartiring)
+      - TZ=Asia/Tashkent
+    volumes:
+      # Ko'rilgan tasklar holatini konteyner qayta ishga tushsa ham saqlab qolish
+      - ./data:/app/data
+    # Konteyner to'xtaganda 30s graceful shutdown vaqti
+    stop_grace_period: 30s
+    # Resurs cheklovlari (server uchun)
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+    # Log rotatsiyasi — disk to'lib ketmasligi uchun
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
